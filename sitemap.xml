@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://hadrianusmultiservice.it/risorse/gestione-case-vacanze-ostia</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -102,22 +102,37 @@
   </url>
   <url>
     <loc>https://hadrianusmultiservice.it/risorse/gestione-case-vacanze-fiumicino</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hadrianusmultiservice.it/risorse/gestione-case-vacanze-torvaianica</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hadrianusmultiservice.it/risorse/gestione-case-vacanze-ostia-antica</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hadrianusmultiservice.it/risorse/gestori-case-vacanze</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/risorse/gestione-case-vacanze-roma-ostiense</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/risorse/gestione-case-vacanze-roma-colosseo</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/risorse/gestione-case-vacanze-roma-tuscolana</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
