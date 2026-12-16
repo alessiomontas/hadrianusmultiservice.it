@@ -534,7 +534,7 @@ p{margin:0}
    `auto-fit` e non tre colonne fisse: sul telefono diventa una da sola,
    senza una misura scritta a mano. */
 .voci{margin-top:clamp(42px,6vw,70px);padding-top:22px;border-top:1px solid var(--bordo);
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));
   gap:1.8rem 2.4rem}
 .voci .gruppo{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
 /* Il titolino e' un `h3` per chi naviga con un lettore di schermo — che
@@ -978,13 +978,6 @@ window.__film = (function () {
       <div class="gruppo">
         <h3>Cosa facciamo</h3>
         <a href="/gestione">Gestione completa</a>
-        <a href="/risorse/gestione-case-vacanze-ostia" class="piede-ostia">Gestione case vacanze a Ostia</a>
-        <a href="/risorse/gestione-case-vacanze-ostia-antica" class="piede-zona">Ostia Antica</a>
-        <a href="/risorse/gestione-case-vacanze-fiumicino" class="piede-zona">Fiumicino</a>
-        <a href="/risorse/gestione-case-vacanze-torvaianica" class="piede-zona">Torvaianica</a>
-        <a href="/risorse/gestione-case-vacanze-roma-ostiense" class="piede-zona">Roma Ostiense</a>
-        <a href="/risorse/gestione-case-vacanze-roma-colosseo" class="piede-zona">Roma Colosseo e Monti</a>
-        <a href="/risorse/gestione-case-vacanze-roma-tuscolana" class="piede-zona">Roma Tuscolana</a>
         <a href="/pulizie">Le pulizie</a>
         <a href="/appartamenti">Gli appartamenti</a>
       </div>
@@ -1005,6 +998,18 @@ window.__film = (function () {
         <a href="/privacy">Privacy</a>
         <a href="/cookie">Cookie</a>
         <a href="/termini">Termini</a>
+      </div>
+      <!-- 16/12: le zone hanno una colonna loro, chiesta da Alessio. -->
+      <div class="gruppo">
+        <h3>Dove lavoriamo</h3>
+        <a href="/risorse/gestione-case-vacanze-ostia" class="piede-ostia">Ostia</a>
+        <a href="/risorse/gestione-case-vacanze-ostia-antica" class="piede-zona">Ostia Antica</a>
+        <a href="/risorse/gestione-case-vacanze-fiumicino" class="piede-zona">Fiumicino</a>
+        <a href="/risorse/gestione-case-vacanze-torvaianica" class="piede-zona">Torvaianica</a>
+        <a href="/risorse/gestione-case-vacanze-roma-ostiense" class="piede-zona">Roma Ostiense</a>
+        <a href="/risorse/gestione-case-vacanze-roma-colosseo" class="piede-zona">Roma Colosseo e Monti</a>
+        <a href="/risorse/gestione-case-vacanze-roma-tuscolana" class="piede-zona">Roma Tuscolana</a>
+        <a href="/risorse/gestione-case-vacanze-roma-eur" class="piede-zona">Roma EUR</a>
       </div>
     </nav>
     <!-- I RECAPITI. Il numero e' un collegamento che CHIAMA, non un testo da
