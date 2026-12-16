@@ -740,9 +740,14 @@ p{margin:0}
   /* 16/12: con «Riduci movimento» acceso l'uscita era spenta ma il pannello
      restava visibile, e i pannelli si impilavano uno sull'altro. Ora quello
      che esce sfuma in 0,3 s e sparisce. */
-  .pop .telaio{transition:opacity .3s ease}
-  .pop.esce .telaio{opacity:0}
-  .pop.esce{visibility:hidden;transition:visibility 0s .3s}
+  /* Uscita in dissolvenza lunga (1,6 s): il pannello resta visibile finche'
+     non e' sparito del tutto. Il nuovo entra in 0,8 s appena il film arriva
+     alla fermata, pochi decimi dopo. Lo sfondo intanto continua a muoversi.
+     Misurato il 16/12: uscita ~1,4 s, pausa ~0,4 s, entrata 0,8 s. */
+  .pop:not(.entra) .telaio{opacity:0;transition:opacity 1.6s ease}
+  .pop:not(.entra){visibility:hidden;transition:visibility 0s 1.6s}
+  .pop.entra{visibility:visible;transition:none}
+  .pop.entra .telaio{opacity:1;transition:opacity .8s ease}
   #continua{animation:none}
 }
 </style>
