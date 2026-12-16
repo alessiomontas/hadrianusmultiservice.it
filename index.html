@@ -537,6 +537,14 @@ p{margin:0}
   display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));
   gap:1.8rem 2.4rem}
 .voci .gruppo{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+@media (min-width:1100px){.voci{grid-template-columns:repeat(4,max-content);justify-content:space-between}}
+@media (max-width:1099.98px){.voci .zone{grid-column:1/-1}}
+.voci .zone{align-items:center}
+.voci .zone h3{text-align:center}
+.voci .zone .due{display:grid;grid-template-columns:auto auto;gap:0 clamp(1.2rem,4vw,1.6rem)}
+.voci .zone .due > div{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+.voci .legali{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:baseline;gap:0 .45rem;color:#8A7F71}
+.voci .gruppo h3{max-width:none;hyphens:none}
 /* Il titolino e' un `h3` per chi naviga con un lettore di schermo — che
    salta di titolo in titolo — ma non deve PESARE come un titolo: piccolo,
    spaziato, oro. Come gli occhielli delle altre pagine.
@@ -988,28 +996,27 @@ window.__film = (function () {
         <a href="/notizie">Notizie del settore</a>
       </div>
       <div class="gruppo">
-        <h3>L&rsquo;azienda</h3>
+        <h3>L'azienda</h3>
         <a href="/chi-siamo">Chi siamo</a>
-        <!-- Il collegamento che prima mancava: chi arriva in fondo
-             scorrendo tutto il filmato ha finito di guardare e sta
-             decidendo. «La pagina d'ingresso» stava qui e riportava
-             dove si e' gia'. -->
         <a href="/contatti">Contatti</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/cookie">Cookie</a>
-        <a href="/termini">Termini</a>
+        <span class="legali"><a href="/privacy">Privacy</a><span aria-hidden="true"> · </span><a href="/cookie">Cookie</a><span aria-hidden="true"> · </span><a href="/termini">Termini</a></span>
       </div>
-      <!-- 16/12: le zone hanno una colonna loro, chiesta da Alessio. -->
-      <div class="gruppo">
+      <div class="gruppo zone">
         <h3>Dove lavoriamo</h3>
-        <a href="/risorse/gestione-case-vacanze-ostia" class="piede-ostia">Ostia</a>
-        <a href="/risorse/gestione-case-vacanze-ostia-antica" class="piede-zona">Ostia Antica</a>
-        <a href="/risorse/gestione-case-vacanze-fiumicino" class="piede-zona">Fiumicino</a>
-        <a href="/risorse/gestione-case-vacanze-torvaianica" class="piede-zona">Torvaianica</a>
-        <a href="/risorse/gestione-case-vacanze-roma-ostiense" class="piede-zona">Roma Ostiense</a>
-        <a href="/risorse/gestione-case-vacanze-roma-colosseo" class="piede-zona">Roma Colosseo e Monti</a>
-        <a href="/risorse/gestione-case-vacanze-roma-tuscolana" class="piede-zona">Roma Tuscolana</a>
-        <a href="/risorse/gestione-case-vacanze-roma-eur" class="piede-zona">Roma EUR</a>
+        <div class="due">
+          <div>
+            <a href="/risorse/gestione-case-vacanze-ostia">Ostia</a>
+            <a href="/risorse/gestione-case-vacanze-ostia-antica">Ostia Antica</a>
+            <a href="/risorse/gestione-case-vacanze-fiumicino">Fiumicino</a>
+            <a href="/risorse/gestione-case-vacanze-torvaianica">Torvaianica</a>
+          </div>
+          <div>
+            <a href="/risorse/gestione-case-vacanze-roma-ostiense">Roma Ostiense</a>
+            <a href="/risorse/gestione-case-vacanze-roma-colosseo">Roma Colosseo e Monti</a>
+            <a href="/risorse/gestione-case-vacanze-roma-tuscolana">Roma Tuscolana</a>
+            <a href="/risorse/gestione-case-vacanze-roma-eur">Roma EUR</a>
+          </div>
+        </div>
       </div>
     </nav>
     <!-- I RECAPITI. Il numero e' un collegamento che CHIAMA, non un testo da
