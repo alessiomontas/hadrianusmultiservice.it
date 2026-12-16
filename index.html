@@ -748,6 +748,24 @@ p{margin:0}
   .pop:not(.entra){visibility:hidden;transition:visibility 0s 1.6s}
   .pop.entra{visibility:visible;transition:none}
   .pop.entra .telaio{opacity:1;transition:opacity .8s ease}
+  /* Quarto e quinto (sopralluogo + 15%): anche con «Riduci movimento» il
+     primo sale e il secondo compare sotto. Escono insieme, piu' svelti
+     (0,5 s); il piede sale dal basso, voce dopo voce,
+     solo dopo che sono spariti del tutto. */
+  .pop.entra{transition:transform .62s cubic-bezier(.2,.8,.3,1)}
+  .pop:not(.entra){transition:visibility 0s 1.6s,transform .62s cubic-bezier(.2,.8,.3,1)}
+  #pop4:not(.entra) .telaio,#pop5:not(.entra) .telaio{transition:opacity .5s ease}
+  #pop4:not(.entra),#pop5:not(.entra){transition:visibility 0s .5s}
+  .chiusa.pronta .dentro > *{opacity:0;transform:translateY(56px);animation:none;
+    transition:opacity .8s ease,transform 1s cubic-bezier(.16,.84,.34,1)}
+  .chiusa.pronta.viva .dentro > *{opacity:1;transform:none;animation:none}
+  .chiusa.pronta.viva .dentro > *:nth-child(1){transition-delay:0.15s}
+  .chiusa.pronta.viva .dentro > *:nth-child(2){transition-delay:0.26s}
+  .chiusa.pronta.viva .dentro > *:nth-child(3){transition-delay:0.37s}
+  .chiusa.pronta.viva .dentro > *:nth-child(4){transition-delay:0.48s}
+  .chiusa.pronta.viva .dentro > *:nth-child(5){transition-delay:0.59s}
+  .chiusa.pronta.viva .dentro > *:nth-child(6){transition-delay:0.70s}
+  .chiusa.pronta.viva .dentro > *:nth-child(7){transition-delay:0.81s}
   #continua{animation:none}
 }
 </style>
@@ -1195,6 +1213,9 @@ const TAPPE = [
 ];
 const ATTESA_COPPIA = 1200;   // quanto resta solo il primo prima che arrivi il secondo
 const STACCO = 16;            // lo spazio fra i due pannelli
+/* Quanto aspetta il piede prima di salire: il tempo che sopralluogo e 15%
+   ci mettono a sparire (0,5 s con «Riduci movimento», 0,7 s senza), piu' un respiro. */
+const ATTESA_PIEDE = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 780;
 const ULTIMA    = TAPPE.length - 1;
 const SCHERMATE = TAPPE[ULTIMA].sch;
 
@@ -1939,7 +1960,9 @@ function battito(ora) {
         if (v.currentTime >= a.t - 0.03) atterra();
       } else {                                   // stessa immagine (pop4 → pop5)
         if (!t0Fermo) t0Fermo = ora;
-        u = morsa((ora - t0Fermo) / 520, 0, 1);
+        /* 16/12: verso la chiusura la pagina aspetta che sopralluogo e 15%
+           siano spariti del tutto, poi sale il piede. */
+        u = morsa((ora - t0Fermo - (a.nome === 'chiusura' ? ATTESA_PIEDE : 0)) / 520, 0, 1);
         if (u >= 1) { t0Fermo = 0; atterra(); }
       }
       /* IL CANE DA GUARDIA. Se il film non si muove di un capello per sei
