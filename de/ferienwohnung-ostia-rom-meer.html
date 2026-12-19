@@ -194,7 +194,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .mappa .primb{stroke:#D3C4A6;stroke-width:4.4}.mappa .prim{stroke:#FBF8F2;stroke-width:2.4}.mappa .superb{stroke:#C9AE78;stroke-width:6}.mappa .super{stroke:#F1DFB4;stroke-width:3.8}
 .mappa .autob{stroke:#B98F3E;stroke-width:6}.mappa .auto{stroke:#E5C16E;stroke-width:4}
 .mappa .treno,.mappa .rail{stroke:#7E7262;stroke-width:1.6;stroke-dasharray:6 4}
-.mappa .metro{stroke:#7A5C1F;stroke-width:2.4}
+.mappa .metro{stroke:#7A5C1F;stroke-width:2.4}.mappa .secb{stroke:#DCCFB5;stroke-width:3}.mappa .sec{stroke:#FBF8F2;stroke-width:1.6}.mappa .lA{stroke:#C8592B;stroke-width:4}.mappa .lB{stroke:#3B2A1C;stroke-width:4}.mappa .lC{stroke:#5E7A2E;stroke-width:4}.mappa .lMM{stroke:#9A7420;stroke-width:4}.mappa .lFL{stroke:#8E2A2A;stroke-width:3}.mappa .lLX{stroke:#8E2A2A;stroke-width:3;stroke-dasharray:6 5}.mappa .lBus{stroke:#A8321F;stroke-width:2.6;stroke-dasharray:2 5;stroke-linecap:round}.pt.k-mA i{border-color:#C8592B;border-radius:3px}.pt.k-mB i{border-color:#3B2A1C;border-radius:3px}.pt.k-mC i{border-color:#5E7A2E;border-radius:3px}.pt.k-mm i{border-color:#9A7420;border-radius:3px}.pt.k-fl i{border-color:#8E2A2A;border-radius:3px}.pt.k-bus i,.pt.k-taxi i,.pt.k-bag i,.pt.k-auto i{border-radius:3px;border-color:#A8321F;background:#F7DDD5}.pt.k-sport i{background:#2A2119;border-color:#C8A24B}.pt.k-mA i,.pt.k-mB i,.pt.k-mC i,.pt.k-mm i,.pt.k-fl i{width:11px;height:11px}.pt.k-mA,.pt.k-mB,.pt.k-mC,.pt.k-mm,.pt.k-fl{font-size:11px}.legenda-m{position:absolute;left:10px;bottom:30px;background:rgba(251,248,242,.94);border-radius:10px;padding:7px 10px;font:600 11px/1.6 Archivo,sans-serif;color:#2A2119;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:3}.legenda-m i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .mappa .pier{stroke:#8A7F71;stroke-width:2}
 .mappa .det,.mappa .wprim{transition:opacity .25s}
 .ov{position:absolute;inset:0;pointer-events:none}
@@ -319,6 +319,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .luce .fr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#2A2119;font-size:24px}
 .luce .fr.s{left:18px}.luce .fr.d{right:18px}
 @media(hover:none){.luce .fr{display:none}}
+.vicino li>span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;word-break:break-word}.vicino li{min-width:0}.vicino a{flex:none}
 </style>
 <div class="luce" id="luce" role="dialog" aria-modal="true"><div class="top"><span id="luceN"></span><button type="button" id="luceX"></button></div><button type="button" class="fr s" id="luceP" aria-label="‹">‹</button><div class="scorri" id="luceS"></div><button type="button" class="fr d" id="luceD" aria-label="›">›</button></div>
 
@@ -371,7 +372,106 @@ const PUNTI=[
  ['Aeroporto di Fiumicino','aereo',41.79974,12.24617,'tr',6000],['Fiumicino Aeroporto','treno',41.79296,12.25235,'tr',1800],
  ['EUR Magliana','treno',41.83955,12.46329,'tr',2600],['Piramide · Roma Ostiense','metro',41.87486,12.48248,'tr',3200],['Roma Termini','treno',41.90058,12.50253,'tr',6000],['Roma Trastevere','treno',41.87255,12.46609,'tr',1600,'sx'],
  ['Colosseo','storia',41.89019,12.49242,'vi',6000],['Basilica di San Pietro','storia',41.90216,12.45371,'vi',6000,'sx'],['Pantheon','storia',41.89863,12.47683,'vi',1500],['Fontana di Trevi','storia',41.90096,12.48328,'vi',1500],
- ['Piazza Navona','storia',41.89893,12.47310,'vi',1500,'sx'],['Piazza di Spagna','storia',41.90567,12.48228,'vi',1500],['Circo Massimo','storia',41.88600,12.48570,'vi',1500,'sx'],['Terme di Caracalla','storia',41.87891,12.49239,'vi',1500],['Bocca della Verità','storia',41.88826,12.48154,'vi',900,'sx'],['Villa Borghese','storia',41.91289,12.48466,'vi',1500]];
+ ['Piazza Navona','storia',41.89893,12.47310,'vi',1500,'sx'],['Piazza di Spagna','storia',41.90567,12.48228,'vi',1500],['Circo Massimo','storia',41.88600,12.48570,'vi',1500,'sx'],['Terme di Caracalla','storia',41.87891,12.49239,'vi',1500],['Bocca della Verità','storia',41.88826,12.48154,'vi',900,'sx'],['Villa Borghese','storia',41.91289,12.48466,'vi',1500],
+ ["Battistini", "mA", 41.9062, 12.41514, "mA", 1700, "", 1],
+ ["Cornelia", "mA", 41.90053, 12.42637, "mA", 1700, "", 1],
+ ["Baldo degli Ubaldi", "mA", 41.899, 12.43361, "mA", 1700, "", 1],
+ ["Valle Aurelia", "mA", 41.90288, 12.44139, "mA", 1700, "", 1],
+ ["Cipro", "mA", 41.90737, 12.4477, "mA", 1700, "", 1],
+ ["Ottaviano", "mA", 41.90942, 12.45848, "mA", 3200, "", 1],
+ ["Lepanto", "mA", 41.91133, 12.46618, "mA", 1700, "", 1],
+ ["Flaminio", "mA", 41.91293, 12.47674, "mA", 1700, "", 1],
+ ["Spagna", "mA", 41.90679, 12.48451, "mA", 3200, "", 1],
+ ["Barberini", "mA", 41.90379, 12.48866, "mA", 1700, "", 1],
+ ["Repubblica", "mA", 41.90281, 12.49605, "mA", 1700, "", 1],
+ ["Vittorio Emanuele", "mA", 41.89462, 12.50448, "mA", 1700, "", 1],
+ ["Manzoni", "mA", 41.89016, 12.50676, "mA", 1700, "", 1],
+ ["San Giovanni", "mA", 41.88528, 12.50986, "mA", 3200, "", 1],
+ ["Re di Roma", "mA", 41.88184, 12.51398, "mA", 1700, "", 1],
+ ["Ponte Lungo", "mA", 41.8778, 12.51887, "mA", 1700, "", 1],
+ ["Furio Camillo", "mA", 41.87472, 12.52296, "mA", 1700, "", 1],
+ ["Colli Albani", "mA", 41.86945, 12.52984, "mA", 1700, "", 1],
+ ["Arco di Travertino", "mA", 41.86602, 12.53572, "mA", 1700, "", 1],
+ ["Porta Furba/Quadraro", "mA", 41.86373, 12.54818, "mA", 1700, "", 1],
+ ["Numidio Quadrato", "mA", 41.86208, 12.55259, "mA", 1700, "", 1],
+ ["Lucio Sestio", "mA", 41.85973, 12.55706, "mA", 1700, "", 1],
+ ["Giulio Agricola", "mA", 41.85657, 12.56259, "mA", 1700, "", 1],
+ ["Subaugusta", "mA", 41.85382, 12.56763, "mA", 1700, "", 1],
+ ["Cinecittà", "mA", 41.84924, 12.57437, "mA", 1700, "", 1],
+ ["Anagnina", "mA", 41.84276, 12.58606, "mA", 1700, "", 1],
+ ["Laurentina", "mB", 41.82702, 12.48129, "mB", 1700, "", 1],
+ ["EUR Fermi", "mB", 41.82881, 12.47084, "mB", 1700, "", 1],
+ ["EUR Palasport", "mB", 41.82999, 12.4667, "mB", 1700, "", 1],
+ ["Marconi", "mB", 41.84937, 12.47562, "mB", 1700, "", 1],
+ ["Basilica San Paolo", "mB", 41.85592, 12.47826, "mB", 1700, "", 1],
+ ["Garbatella", "mB", 41.86635, 12.48304, "mB", 1700, "", 1],
+ ["Circo Massimo", "mB", 41.88342, 12.48806, "mB", 1700, "", 1],
+ ["Colosseo", "mB", 41.89169, 12.49162, "mB", 3200, "", 1],
+ ["Cavour", "mB", 41.89499, 12.49345, "mB", 1700, "", 1],
+ ["Castro Pretorio", "mB", 41.90648, 12.50673, "mB", 1700, "", 1],
+ ["Policlinico", "mB", 41.90892, 12.51207, "mB", 1700, "", 1],
+ ["Bologna", "mB", 41.91362, 12.52053, "mB", 1700, "", 1],
+ ["Tiburtina FS", "mB", 41.91083, 12.5303, "mB", 1700, "", 1],
+ ["Quintiliani", "mB", 41.91589, 12.53837, "mB", 1700, "", 1],
+ ["Monti Tiburtini", "mB", 41.91578, 12.54791, "mB", 1700, "", 1],
+ ["Pietralata", "mB", 41.91474, 12.55518, "mB", 1700, "", 1],
+ ["Santa Maria del Soccorso", "mB", 41.91556, 12.56055, "mB", 1700, "", 1],
+ ["Ponte Mammolo", "mB", 41.92082, 12.56509, "mB", 1700, "", 1],
+ ["Rebibbia", "mB", 41.92567, 12.57278, "mB", 1700, "", 1],
+ ["Sant'Agnese/Annibaliano", "mB1", 41.92387, 12.5159, "mB", 1700, "", 1],
+ ["Libia", "mB1", 41.93181, 12.51923, "mB", 1700, "", 1],
+ ["Conca d'Oro", "mB1", 41.93978, 12.52812, "mB", 1700, "", 1],
+ ["Jonio", "mB1", 41.94687, 12.52755, "mB", 1700, "", 1],
+ ["Colosseo – Fori Imperiali", "mC", 41.89157, 12.49021, "mC", 3200, "", 1],
+ ["Porta Metronia", "mC", 41.88277, 12.50267, "mC", 1700, "", 1],
+ ["San Giovanni", "mC", 41.88555, 12.51031, "mC", 3200, "", 1],
+ ["Lodi", "mC", 41.88681, 12.51839, "mC", 1700, "", 1],
+ ["Pigneto", "mC", 41.88838, 12.52814, "mC", 1700, "", 1],
+ ["Malatesta", "mC", 41.88734, 12.54051, "mC", 1700, "", 1],
+ ["Teano", "mC", 41.88899, 12.55147, "mC", 1700, "", 1],
+ ["Gardenie", "mC", 41.88614, 12.56208, "mC", 1700, "", 1],
+ ["Mirti", "mC", 41.8812, 12.56655, "mC", 1700, "", 1],
+ ["Parco di Centocelle", "mC", 41.87472, 12.56812, "mC", 1700, "", 1],
+ ["Alessandrino", "mC", 41.87151, 12.57846, "mC", 1700, "", 1],
+ ["Torre Spaccata", "mC", 41.86875, 12.58709, "mC", 1700, "", 1],
+ ["Torre Maura", "mC", 41.86658, 12.59715, "mC", 1700, "", 1],
+ ["Giardinetti", "mC", 41.86428, 12.60999, "mC", 1700, "", 1],
+ ["Torrenova", "mC", 41.8633, 12.61686, "mC", 1700, "", 1],
+ ["Torre Angela", "mC", 41.86432, 12.62574, "mC", 1700, "", 1],
+ ["Torre Gaia", "mC", 41.86414, 12.63556, "mC", 1700, "", 1],
+ ["Grotte Celoni", "mC", 41.86267, 12.64649, "mC", 1700, "", 1],
+ ["Basilica San Paolo", "mm", 41.85591, 12.47812, "mm", 2600, "", 1],
+ ["Tor di Valle", "mm", 41.81952, 12.43676, "mm", 2600, "", 1],
+ ["Vitinia", "mm", 41.79532, 12.40388, "mm", 2600, "", 1],
+ ["Casal Bernocchi", "mm", 41.7894, 12.37746, "mm", 2600, "", 1],
+ ["Acilia", "mm", 41.78349, 12.3608, "mm", 2600, "", 1],
+ ["Acilia Sud - Dragona", "mm", 41.77605, 12.34206, "mm", 2600, "", 1],
+ ["Ostia Antica (stazione)", "mm", 41.75634, 12.30225, "mm", 2600, "", 1],
+ ["Lido Nord", "mm", 41.74029, 12.2845, "mm", 2600, "", 1],
+ ["Cristoforo Colombo", "mm", 41.71454, 12.32207, "mm", 2600, "", 1],
+ ["Parco Leonardo", "fl", 41.79982, 12.29618, "fl", 2600, "", 1],
+ ["Fiera di Roma", "fl", 41.81002, 12.31913, "fl", 2600, "", 1],
+ ["Ponte Galeria", "fl", 41.8184, 12.34454, "fl", 2600, "", 1],
+ ["Muratella", "fl", 41.82479, 12.40865, "fl", 2600, "", 1],
+ ["Magliana", "fl", 41.83434, 12.43112, "fl", 2600, "", 1],
+ ["Villa Bonelli", "fl", 41.84786, 12.45509, "fl", 2600, "", 1],
+ ["Roma Tuscolana", "fl", 41.87924, 12.52351, "fl", 2600, "", 1],
+ ["Roma Tiburtina", "fl", 41.91051, 12.53079, "fl", 2600, "", 1],
+ ["Bus Cotral per l'aeroporto · Lido Centro", "bus", 41.73335, 12.2845, "bus", 700, "", 1],
+ ["Bus Cotral per Ostia · Terminal 1", "bus", 41.79555, 12.2533, "bus", 1500, "sx", 1],
+ ["Radio Taxi Ostia Lido", "taxi", 41.7326408, 12.2839754, "taxi", 450, "sx", 1],
+ ["Taxi Aeroporto di Fiumicino", "taxi", 41.7951706, 12.2536587, "taxi", 900, "", 1],
+ ["Taxi Roma Termini", "taxi", 41.9000918, 12.4995605, "taxi", 700, "sx", 1],
+ ["Taxi Stazione Trastevere", "taxi", 41.8727618, 12.465545, "taxi", 700, "", 1],
+ ["KiPoint Poste Italiane · Termini", "bag", 41.899209, 12.5030951, "bag", 600, "", 1],
+ ["Bags Free · Termini", "bag", 41.9021846, 12.506009, "bag", 600, "", 1],
+ ["Luggage Depot · Termini", "bag", 41.8991919, 12.5023798, "bag", 600, "sx", 1],
+ ["Stow Your Bags · Colosseo", "bag", 41.8930778, 12.4890538, "bag", 600, "sx", 1],
+ ["Autonoleggi Aeroporto di Fiumicino", "auto", 41.7945, 12.2526, "auto", 1200, "sx", 1],
+ ["Avis Ostia", "auto", 41.731987, 12.2771628, "auto", 450, "sx", 1],
+ ["Polo Natatorio di Ostia (Centro Federale FIN)", "sport", 41.7217136, 12.2986487, "sport", 1400, "", 1],
+ ["PalaPellicone (Centro Olimpico FIJLKAM)", "sport", 41.7196788, 12.3092089, "sport", 1400, "", 1],
+ ["Stadio Stella Polare (atletica)", "sport", 41.7313209, 12.3011204, "sport", 800, "", 1]];
 const LUOGHI=[['Roma',41.8933,12.4829,1],['Fiumicino',41.7712,12.2279,2],['Lido di Ostia',41.7330,12.2700,2],['Ostia Antica',41.7679,12.3083,3],['Acilia',41.7827,12.3653,3],['Infernetto',41.7452,12.3747,3],['Casal Palocco',41.7494,12.3541,3],['Isola Sacra',41.7609,12.2617,3],['Focene',41.8115,12.2138,3],['Fregene',41.8531,12.1934,3],['EUR',41.8338,12.4710,2],['Spinaceto',41.7877,12.4466,3],['Vitinia',41.7911,12.4081,3],['Ponte Galeria',41.8184,12.3496,3],['Maccarese',41.8774,12.2146,3],['Garbatella',41.8626,12.4891,3],['Monteverde',41.8796,12.4571,3],['Città del Vaticano',41.9035,12.4528,3],['Parioli',41.9240,12.4830,3],['Pomezia',41.6675,12.5048,2],['Corviale',41.8499,12.4127,3],['Dragona',41.7860,12.3286,4],['Malafede',41.7755,12.3780,4],['Castel Fusano',41.7324,12.3451,4]];
 
 /* ===================== LINGUA ===================== */
@@ -530,7 +630,7 @@ function apriScheda(c,tieni){
    '<div class="blocco"><div class="testa-cal"><div><h2 id="calTit" style="margin:0">'+t('calT')+'</h2><p style="margin:4px 0 0;color:var(--soft);font-size:15px">'+t('calD')+'</p></div><div class="frecce"><button type="button" id="cPrev" aria-label="‹">‹</button><button type="button" id="cNext" aria-label="›">›</button></div></div><div class="mesi" id="calCasa" style="margin-top:10px"></div><div class="leg"><span>'+t('legLib')+'</span><span class="lo">'+t('legOcc')+'</span><span class="ln">'+t('legNo')+'</span></div></div>'+
   '</div><div><div class="prenota" id="prenota"></div></div></div>'+
   '<div class="blocco"><h2>'+t('recT')+'</h2><div class="voti">'+c.voti.map(v=>'<div><b>'+v[0]+'</b><span>/ '+v[1]+' · '+v[2]+'<br>'+v[3]+'</span></div>').join('')+'</div><div class="recs">'+c.recensioni.map(([n,m,s,x])=>'<div class="rec"><div class="chi"><span class="ini" aria-hidden="true">'+esc(n[0])+'</span><div><b>'+esc(n)+'</b><small>'+esc(m)+' · Airbnb</small></div></div><div class="st" aria-label="'+s+'/5">'+'★'.repeat(s)+'</div><p lang="it">'+esc(x)+'</p></div>').join('')+'</div><p class="nota">'+t('recNota')+'</p></div>'+
-  '<div class="blocco"><h2>'+t('doveT')+'</h2><p style="margin:0 0 16px;color:var(--soft)">'+t('doveD',{c:esc(c.zona)})+'</p><div class="mappa-mini" id="mappaMini"></div><ul class="vicino">'+PUNTI.filter(p=>distanzaNum(c,p[2],p[3])<4000||p[1]==='aereo'||p[0]==='Roma Termini'||p[0]==='Colosseo').map(p=>'<li><span><b>'+esc(p[0])+'</b><br><span style="color:var(--soft)">'+esc(pd[p[1]])+' · '+distanza(c,p[2],p[3])+'</span></span><a href="https://www.google.com/maps/search/?api=1&query='+p[2]+','+p[3]+'">Google Maps</a></li>').join('')+'</ul><p class="nota">'+t('distNota')+'</p></div>'+
+  '<div class="blocco"><h2>'+t('doveT')+'</h2><p style="margin:0 0 16px;color:var(--soft)">'+t('doveD',{c:esc(c.zona)})+'</p><div class="mappa-mini" id="mappaMini"></div><ul class="vicino">'+PUNTI.filter(p=>(!p[7]||['sport','bus','taxi'].includes(p[1]))).filter(p=>distanzaNum(c,p[2],p[3])<4000||p[1]==='aereo'||p[0]==='Roma Termini'||p[0]==='Colosseo').map(p=>'<li><span><b>'+esc(p[0])+'</b><br><span style="color:var(--soft)">'+esc(pd[p[1]])+' · '+distanza(c,p[2],p[3])+'</span></span><a href="https://www.google.com/maps/search/?api=1&query='+p[2]+','+p[3]+'">Google Maps</a></li>').join('')+'</ul><p class="nota">'+t('distNota')+'</p></div>'+
   '<div class="blocco"><h2>'+t('regoleT')+'</h2><ul class="elenco2 regole">'+t('regole').map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>'+
   '</div><div class="barra-tel" id="barraTel"></div>';
   sc.classList.add('aperta');document.body.style.overflow='hidden';sc.scrollTop=tieni?y:0;
@@ -576,20 +676,23 @@ const KX=83057/8,KY=111320/8,X=lng=>(lng-12.262)*KX,Y=lat=>(41.762-lat)*KY;
 function leggi(tx){const d={};let cur=null;for(const r of tx.split('\n')){const l=r.trim();if(!l||l[0]==='#')continue;if(l[0]==='@'){cur=l.slice(1);d[cur]=[];continue}
   const g=l.split('|')[0].split(' ').map(v=>v.split(',').map(Number));let x=g[0][0],y=g[0][1];const pts=[[x,y]];for(const [a,b] of g.slice(1)){x+=a;y+=b;pts.push([x,y])}d[cur].push(pts)}return d}
 const P=(pts,z,k=1)=>'M'+pts.map(p=>p[0]*k+' '+p[1]*k).join('L')+(z?'Z':'');
-function preparaSVG(){
+let TR={};function preparaSVG(){
   const c1=LAR.coast[0].map(p=>[p[0]*10,p[1]*10]),c2=LAR.coast[1].map(p=>[p[0]*10,p[1]*10]),e=c2[c2.length-1];
   const mare=P([...c1,...c2,[e[0]+4000,e[1]+6000],[-9000,9000],[-9000,c1[0][1]]],true);
   const W=(k,cl,bord)=>{const ps=(LAR[k]||[]).map(p=>P(p,0,10));return (bord?'<path class="'+bord+'" d="'+ps.join('')+'"/>':'')+'<path class="'+cl+'" d="'+ps.join('')+'"/>'};
+  const T2=(k,cl,bord)=>{const ps=(TR[k]||[]).map(p=>P(p,0,2.5));return (bord?'<path class="'+bord+'" d="'+ps.join('')+'"/>':'')+'<path class="'+cl+'" d="'+ps.join('')+'"/>'};
+  const L2=(k,cl)=>'<path class="'+cl+'" d="'+P(LINEE[k].map(([a,o])=>[X(o),Y(a)]))+'"/>';
   const D=(k,cl,z)=>(DET[k]||[]).map(p=>'<path class="'+cl+'" d="'+P(p,z)+'"/>').join('');
   SVGBASE='<path class="sea" d="'+mare+'"/><g class="det">'+D('green','green',1)+D('water','water',1)+D('river','river')+'</g>'+W('fiume','fiume')+
-   '<g class="wprim">'+W('prim','prim','primb')+'</g>'+W('super','super','superb')+W('auto','auto','autob')+'<g class="det">'+D('coast','coast')+D('street','street')+D('mid','mid')+(DET.main||[]).map(p=>'<path class="mainb" d="'+P(p)+'"/>').join('')+D('main','main')+D('rail','rail')+D('pier','pier')+'</g>'+W('treno','treno')+W('metro','metro');
+   '<g class="wprim">'+W('prim','prim','primb')+'</g>'+W('super','super','superb')+W('auto','auto','autob')+'<g class="det">'+D('coast','coast')+D('street','street')+D('mid','mid')+(DET.main||[]).map(p=>'<path class="mainb" d="'+P(p)+'"/>').join('')+D('main','main')+D('rail','rail')+D('pier','pier')+'</g>'+T2('sec','sec','secb')+T2('strade','prim','primb')+W('treno','treno')+T2('FL1','lFL')+T2('LEX','lLX')+T2('MM','lMM')+L2('C','lC')+L2('B','lB')+L2('B1','lB')+L2('A','lA')+'<path class="lBus" d="'+P([[41.79555,12.2533],[41.7822,12.2555],[41.7700,12.2620],[41.7578,12.2690],[41.7545,12.2760],[41.7470,12.2790],[41.7405,12.2772],[41.7370,12.2810],[41.73335,12.2845]].map(([a,o])=>[X(o),Y(a)]))+'"/>';
 }
+const LINEE={"A": [[41.9062, 12.41514], [41.90053, 12.42637], [41.899, 12.43361], [41.90288, 12.44139], [41.90737, 12.4477], [41.90942, 12.45848], [41.91133, 12.46618], [41.91293, 12.47674], [41.90679, 12.48451], [41.90379, 12.48866], [41.90281, 12.49605], [41.90168, 12.50077], [41.89462, 12.50448], [41.89016, 12.50676], [41.88528, 12.50986], [41.88184, 12.51398], [41.8778, 12.51887], [41.87472, 12.52296], [41.86945, 12.52984], [41.86602, 12.53572], [41.86373, 12.54818], [41.86208, 12.55259], [41.85973, 12.55706], [41.85657, 12.56259], [41.85382, 12.56763], [41.84924, 12.57437], [41.84276, 12.58606]], "B": [[41.82702, 12.48129], [41.82881, 12.47084], [41.82999, 12.4667], [41.83952, 12.46335], [41.84937, 12.47562], [41.85592, 12.47826], [41.86635, 12.48304], [41.87487, 12.48245], [41.88342, 12.48806], [41.89169, 12.49162], [41.89499, 12.49345], [41.90141, 12.50043], [41.90648, 12.50673], [41.90892, 12.51207], [41.91362, 12.52053], [41.91083, 12.5303], [41.91589, 12.53837], [41.91578, 12.54791], [41.91474, 12.55518], [41.91556, 12.56055], [41.92082, 12.56509], [41.92567, 12.57278]], "B1": [[41.91362, 12.52053], [41.92387, 12.5159], [41.93181, 12.51923], [41.93978, 12.52812], [41.94687, 12.52755]], "C": [[41.89157, 12.49021], [41.88277, 12.50267], [41.88555, 12.51031], [41.88681, 12.51839], [41.88838, 12.52814], [41.88734, 12.54051], [41.88899, 12.55147], [41.88614, 12.56208], [41.8812, 12.56655], [41.87472, 12.56812], [41.87151, 12.57846], [41.86875, 12.58709], [41.86658, 12.59715], [41.86428, 12.60999], [41.8633, 12.61686], [41.86432, 12.62574], [41.86414, 12.63556], [41.86267, 12.64649]]};
 const mappe=new Set();
 function montaMappa(box,{c,w,sel}){
   if(!box)return;
   if(!SVGBASE){box.innerHTML='<div class="mappa" style="display:grid;place-items:center;color:#6F6253">…</div>';return}
   const pd=t('pd');
-  box.innerHTML='<div class="mappa"><svg viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true">'+SVGBASE+'</svg><div class="ov"></div><div class="vai-a"><button type="button" data-v="o">'+t('qOstia')+'</button><button type="button" data-v="r">'+t('qRoma')+'</button><button type="button" data-v="a">'+t('qAer')+'</button></div><div class="comandi"><button type="button" data-z="0.6" aria-label="+">+</button><button type="button" data-z="1.6" aria-label="−">−</button></div><div class="scala"><span></span></div><span class="crediti">© OpenStreetMap</span></div>';
+  box.innerHTML='<div class="mappa"><svg viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true">'+SVGBASE+'</svg><div class="ov"></div><div class="vai-a"><button type="button" data-v="o">'+t('qOstia')+'</button><button type="button" data-v="r">'+t('qRoma')+'</button><button type="button" data-v="a">'+t('qAer')+'</button></div><div class="comandi"><button type="button" data-z="0.6" aria-label="+">+</button><button type="button" data-z="1.6" aria-label="−">−</button></div><div class="scala"><span></span></div><span class="crediti">© OpenStreetMap</span>'+(box.id!=='mappaMini'?'<div class="legenda-m">'+t('legM').map(([c,n])=>'<div><i style="background:'+c+'"></i>'+esc(n)+'</div>').join('')+'</div>':'')+'</div>';
   const m=box.querySelector('.mappa'),svg=m.querySelector('svg'),ov=m.querySelector('.ov');
   const M={cx:X(c[1]),cy:Y(c[0]),w,sel};let W0=1,H0=1;
   ov.innerHTML=['<span class="lb mare" data-x="'+X(12.236)+'" data-y="'+Y(41.705)+'" data-z="9000">MAR TIRRENO</span>',
@@ -624,7 +727,7 @@ function montaMappa(box,{c,w,sel}){
   const fum=(html,x,y)=>{ov.querySelector('.fumetto')?.remove();const d=document.createElement('div');d.className='fumetto';d.innerHTML='<button type="button" class="x" aria-label="'+t('chiudi')+'">×</button>'+html;d._x=x;d._y=y;ov.appendChild(d);d.querySelector('.x').onclick=()=>d.remove();vista()};
   ov.addEventListener('click',e=>{const g=e.target.closest('.perno,.pt');if(!g)return;
     if(g.classList.contains('perno')){const k=CASE.find(x=>x.id===g.dataset.id);fum('<b>'+esc(k.nome)+'</b><p>'+esc(t('tipo'))+' · ★ '+k.voti[0][0]+'<br>'+esc(t('distC'))+'</p>'+(st.casa?'':'<a href="#'+k.id+'">'+t('apriCasa')+'</a><br>')+'<a href="https://www.google.com/maps/search/?api=1&query='+k.lat+','+k.lng+'">'+t('apriMaps')+'</a>',X(k.lng),Y(k.lat)-30*M.w/W0);document.querySelectorAll('.casa').forEach(x=>x.classList.toggle('acc',x.dataset.id===k.id))}
-    else{const p=PUNTI[+g.dataset.p],k=st.casa||CASE[0];fum('<b>'+esc(p[0])+'</b><p>'+esc(pd[p[1]])+'<br>'+distanza(k,p[2],p[3])+' · '+t('daCasa',{c:esc(k.nome)})+'</p><a href="https://www.google.com/maps/search/?api=1&query='+p[2]+','+p[3]+'">'+t('apriMaps')+'</a>',X(p[3]),Y(p[2])-10*M.w/W0)}});
+    else{const p=PUNTI[+g.dataset.p],k=st.casa||CASE[0];fum('<b>'+esc(p[0])+'</b><p>'+esc(pd[p[1]])+'<br>'+distanza(k,p[2],p[3])+' · '+t('daCasa',{c:esc(k.nome)})+'</p><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0].split(' · ')[0]+(p[7]?', Roma':'')+' '+p[2]+','+p[3])+'" target="_blank" rel="noopener">'+t('apriMaps')+'</a>',X(p[3]),Y(p[2])-10*M.w/W0)}});
   new ResizeObserver(vista).observe(m);vista();
   mappe.add(M);
 }
@@ -636,8 +739,8 @@ fetch('/ospiti/disponibilita.json').then(r=>r.json()).then(j=>{
   caricaDati(j);
   let d=add(oggi,1);for(let k=0;k<90;k++){const s=add(oggi,1+k);if(libera(CASE[0],s,add(s,3))){d=s;break}}st.a=d;st.b=add(d,3);st.mese=new Date(d.getFullYear(),d.getMonth(),1);
   traduci();disegnaElenco();rotta();
-  return Promise.all(['mappa.txt','mappa-larga.txt'].map(f=>fetch('/ospiti/'+f).then(r=>r.text())));
-}).then(([a,b])=>{DET=leggi(a);LAR=leggi(b);preparaSVG();montaMappaGrande();if(st.casa)montaMappa(document.getElementById('mappaMini'),{c:[st.casa.lat,st.casa.lng],w:innerWidth<700?260:420,sel:st.casa.id})}).catch(e=>console.error(e));
+  return Promise.all(['mappa.txt','mappa-larga.txt','mappa-trasporti.txt'].map(f=>fetch('/ospiti/'+f).then(r=>r.text())));
+}).then(([a,b,c])=>{DET=leggi(a);LAR=leggi(b);TR=leggi(c);preparaSVG();montaMappaGrande();if(st.casa)montaMappa(document.getElementById('mappaMini'),{c:[st.casa.lat,st.casa.lng],w:innerWidth<700?260:420,sel:st.casa.id})}).catch(e=>console.error(e));
 }
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Apartment", "@id": "https://hadrianusmultiservice.it/appartamenti#rome-smart-sea", "name": "Rome Smart Sea", "description": "Rome Smart Sea ist eine Zweizimmerwohnung in Lido di Ostia, dem Stadtteil Roms am Meer: Der Strand liegt 3 Gehminuten entfernt, der Bahnhof Stella Polare mit dem Zug ins Zentrum von Rom 270 Meter. Wähle deine Daten, sieh sofort den Preis und buche direkt bei uns, ohne Plattformgebühren.", "url": "https://hadrianusmultiservice.it/de/ferienwohnung-ostia-rom-meer", "inLanguage": "de", "image": ["https://hadrianusmultiservice.it/ospiti/foto/balcone.webp", "https://hadrianusmultiservice.it/ospiti/foto/cucina.webp", "https://hadrianusmultiservice.it/ospiti/foto/camera.webp", "https://hadrianusmultiservice.it/ospiti/foto/bagno.webp", "https://hadrianusmultiservice.it/ospiti/foto/soggiorno.webp"], "address": {"@type": "PostalAddress", "addressLocality": "Lido di Ostia, Roma", "postalCode": "00122", "addressRegion": "RM", "addressCountry": "IT"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.7248, "longitude": 12.2955}, "numberOfRooms": 2, "numberOfBedrooms": 1, "numberOfBathroomsTotal": 1, "occupancy": {"@type": "QuantitativeValue", "maxValue": 4}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Balcony", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Washing machine", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Elevator", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}], "containedInPlace": {"@type": "Place", "name": "Lido di Ostia, Roma"}, "identifier": {"@type": "PropertyValue", "name": "CIN", "value": "IT058091C2FY78IKGA"}, "provider": {"@type": "Organization", "name": "Hadrianus Multiservice", "url": "https://hadrianusmultiservice.it/", "telephone": "+39 351 730 5472"}}</script>
