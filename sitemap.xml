@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://hadrianusmultiservice.it/appartamenti</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -139,5 +139,45 @@
     <loc>https://hadrianusmultiservice.it/risorse/gestione-case-vacanze-roma-eur</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/en/ostia-apartment-rome-beach</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/es/apartamento-ostia-roma-playa</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/fr/appartement-ostie-rome-plage</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/de/ferienwohnung-ostia-rom-meer</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/pt/apartamento-ostia-roma-praia</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/ru/apartamenty-ostiya-rim-more</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/zh/ostia-rome-seaside-apartment</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hadrianusmultiservice.it/ja/ostia-rome-beach-apartment</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
