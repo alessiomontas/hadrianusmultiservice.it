@@ -490,8 +490,8 @@ const oggi=(()=>{const x=new Date();return new Date(x.getFullYear(),x.getMonth()
 const notti=(a,b)=>Math.round((b-a)/864e5);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASE={},OCC=new Set();let ULTIMO='2000-01-01',REG={standard:1.1,nonRimborsabile:.99,pulizia:70};
-function caricaDati(j){REG=j.regola;const c=j.case['rome-smart-sea'];c.base.forEach((v,i)=>BASE[iso(add(day(c.dal),i))]=v);c.prenotate.forEach(k=>OCC.add(k));ULTIMO=Object.keys(BASE).sort().pop()}
-const statoNotte=k=>k<iso(oggi)?'pas':!(k in BASE)?'noap':OCC.has(k)?'occ':'lib';
+let STALE=false;function caricaDati(j){REG=j.regola;if(j.disponibilitaAggiornata){STALE=(Date.now()-new Date(j.disponibilitaAggiornata).getTime())>36*36e5}const c=j.case['rome-smart-sea'];c.base.forEach((v,i)=>BASE[iso(add(day(c.dal),i))]=v);c.prenotate.forEach(k=>OCC.add(k));ULTIMO=Object.keys(BASE).sort().pop()}
+const statoNotte=k=>k<iso(oggi)?'pas':(STALE||!(k in BASE))?'noap':OCC.has(k)?'occ':'lib';
 const std=k=>BASE[k]*REG.standard, nr=k=>BASE[k]*REG.nonRimborsabile;
 const libera=(c,a,b)=>{for(let d=new Date(a);d<b;d=add(d,1))if(statoNotte(iso(d))!=='lib')return false;return true};
 function conto(c,a,b){let s=0,r=0;for(let d=new Date(a);d<b;d=add(d,1)){s+=std(iso(d));r+=nr(iso(d))}const n=notti(a,b),nt=Math.min(n,10),tassa=6*st.ad*nt;return {n,nt,tassa,std:s,nr:r,mediaStd:s/n,mediaNr:r/n,totStd:s+REG.pulizia+tassa,totNr:r+REG.pulizia+tassa}}
@@ -626,7 +626,7 @@ function apriScheda(c,tieni){
    '<div class="blocco"><h2>'+esc(t('tipo'))+' · '+esc(c.zona)+'</h2><p style="margin:0;color:var(--soft)">'+t('finoA',{n:c.ospiti})+' · '+esc(t('camere'))+' · '+esc(t('bagno'))+'</p></div>'+
    '<div class="blocco punti3"><div>'+svgI('pers')+'<p style="margin:0"><b>'+t('h1t')+'</b><span>'+t('h1d')+'</span></p></div><div>'+svgI('chiave')+'<p style="margin:0"><b>'+t('h2t')+'</b><span>'+t('h2d')+'</span></p></div><div>'+svgI('onda')+'<p style="margin:0"><b>'+t('h3t')+'</b><span>'+t('h3d')+'</span></p></div></div>'+
    '<div class="blocco"><p style="margin:0;font-size:17px">'+esc(t('testo'))+'</p></div>'+
-   '<div class="blocco"><div class="testa-cal"><div><h2 id="calTit" style="margin:0">'+t('calT')+'</h2><p style="margin:4px 0 0;color:var(--soft);font-size:15px">'+t('calD')+'</p></div><div class="frecce"><button type="button" id="cPrev" aria-label="‹">‹</button><button type="button" id="cNext" aria-label="›">›</button></div></div><div class="mesi" id="calCasa" style="margin-top:10px"></div><div class="leg"><span>'+t('legLib')+'</span><span class="lo">'+t('legOcc')+'</span><span class="ln">'+t('legNo')+'</span></div></div>'+
+   '<div class="blocco"><div class="testa-cal"><div><h2 id="calTit" style="margin:0">'+t('calT')+'</h2><p style="margin:4px 0 0;color:var(--soft);font-size:15px">'+t(STALE?'calStale':'calD')+'</p></div><div class="frecce"><button type="button" id="cPrev" aria-label="‹">‹</button><button type="button" id="cNext" aria-label="›">›</button></div></div><div class="mesi" id="calCasa" style="margin-top:10px"></div><div class="leg"><span>'+t('legLib')+'</span><span class="lo">'+t('legOcc')+'</span><span class="ln">'+t('legNo')+'</span></div></div>'+
    '<div class="blocco"><h2>'+t('inCasa')+'</h2><ul class="elenco2">'+t('servizi').map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>'+
   '</div><div><div class="prenota" id="prenota"></div></div></div>'+
   '<div class="blocco"><h2>'+t('recT')+'</h2><div class="voti">'+c.voti.map(v=>'<div><b>'+v[0]+'</b><span>/ '+v[1]+' · '+v[2]+'<br>'+v[3]+'</span></div>').join('')+'</div><div class="recs">'+c.recensioni.map(([n,m,s,x])=>'<div class="rec"><div class="chi"><span class="ini" aria-hidden="true">'+esc(n[0])+'</span><div><b>'+esc(n)+'</b><small>'+esc(m)+' · Airbnb</small></div></div><div class="st" aria-label="'+s+'/5">'+'★'.repeat(s)+'</div><p lang="it">'+esc(x)+'</p></div>').join('')+'</div><p class="nota">'+t('recNota')+'</p></div>'+
