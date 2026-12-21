@@ -491,6 +491,12 @@ const notti=(a,b)=>Math.round((b-a)/864e5);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASE={},OCC=new Set();let ULTIMO='2000-01-01',REG={standard:1.1,nonRimborsabile:.99,pulizia:70};
 let STALE=false;function caricaDati(j){REG=j.regola;if(j.disponibilitaAggiornata){STALE=(Date.now()-new Date(j.disponibilitaAggiornata).getTime())>36*36e5}const c=j.case['rome-smart-sea'];c.base.forEach((v,i)=>BASE[iso(add(day(c.dal),i))]=v);c.prenotate.forEach(k=>OCC.add(k));ULTIMO=Object.keys(BASE).sort().pop()}
+/* Disponibilità dal vivo: notti occupate lette ora dal calendario iCal di Kross (script Google, cache 10 min).
+   Se risponde, comanda lei; se no resta il file, che il calendario nasconde dopo 36 ore. */
+const VIVO='https://script.google.com/macros/s/AKfycbwa94sPPmCTp2po4Ar6T9TKkzJmQY5b9u0VTpRmYmw6471_NAZjxoeGwaxZCthMBup5/exec';
+function dalVivo(){if(VIVO.startsWith('__'))return Promise.resolve();const c=new AbortController();setTimeout(()=>c.abort(),12000);
+  return fetch(VIVO,{signal:c.signal}).then(r=>r.json()).then(v=>{if(v&&v.ok&&Array.isArray(v.prenotate)){OCC.clear();v.prenotate.forEach(k=>OCC.add(k));STALE=false;VIVO_OK=true;return true}}).catch(()=>false)}
+let VIVO_OK=false;
 const statoNotte=k=>k<iso(oggi)?'pas':(STALE||!(k in BASE))?'noap':OCC.has(k)?'occ':'lib';
 const std=k=>BASE[k]*REG.standard, nr=k=>BASE[k]*REG.nonRimborsabile;
 const libera=(c,a,b)=>{for(let d=new Date(a);d<b;d=add(d,1))if(statoNotte(iso(d))!=='lib')return false;return true};
@@ -735,8 +741,8 @@ function aggiornaPerni(){mappe.forEach(M=>M.perni())}
 function montaMappaGrande(){const b=document.getElementById('mappaBox');if(getComputedStyle(b).display==='none')return;mappe.clear();const c0=CASE[0];montaMappa(b,{c:[c0.lat+0.004,c0.lng-0.012],w:innerWidth<700?420:620,sel:null})}
 
 /* ===================== AVVIO ===================== */
-fetch('/ospiti/disponibilita.json').then(r=>r.json()).then(j=>{
-  caricaDati(j);
+fetch('/ospiti/disponibilita.json').then(r=>r.json()).then(j=>{caricaDati(j);
+  dalVivo().then(ok=>{if(!ok)return;const dl=st.a&&st.b&&libera(CASE[0],st.a,st.b);if(!dl){let d=add(oggi,1);for(let k=0;k<90;k++){const s2=add(oggi,1+k);if(libera(CASE[0],s2,add(s2,3))){d=s2;break}}st.a=d;st.b=add(d,3);st.mese=new Date(d.getFullYear(),d.getMonth(),1)}aggiornaBarra();disegnaElenco();if(st.casa)apriScheda(st.casa,true)});
   let d=add(oggi,1);for(let k=0;k<90;k++){const s=add(oggi,1+k);if(libera(CASE[0],s,add(s,3))){d=s;break}}st.a=d;st.b=add(d,3);st.mese=new Date(d.getFullYear(),d.getMonth(),1);
   traduci();disegnaElenco();rotta();
   return Promise.all(['mappa.txt','mappa-larga.txt','mappa-trasporti.txt'].map(f=>fetch('/ospiti/'+f).then(r=>r.text())));
