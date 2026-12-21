@@ -64,14 +64,23 @@ def leggi_ics(testo):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--ics', required=True)
+    p.add_argument('--ics', help='file iCal scaricato da Kross')
+    p.add_argument('--vivo', help='JSON dello script Google (ok, prenotate) = stesso iCal di Kross già letto')
     p.add_argument('--prezzi')
     p.add_argument('--uscita', default='ospiti/disponibilita.json')
     p.add_argument('--giorni', type=int, default=365)
     a = p.parse_args()
 
-    testo = open(a.ics, encoding='utf-8', errors='replace').read()
-    notti, n_ev = leggi_ics(testo)
+    if a.vivo:
+        v = json.load(open(a.vivo, encoding='utf-8'))
+        if not v.get('ok') or not isinstance(v.get('prenotate'), list):
+            sys.exit('ERRORE: lo script Google non ha letto l\'iCal di Kross')
+        notti, n_ev = set(v['prenotate']), v.get('eventi', 0)
+    elif a.ics:
+        testo = open(a.ics, encoding='utf-8', errors='replace').read()
+        notti, n_ev = leggi_ics(testo)
+    else:
+        sys.exit('ERRORE: serve --ics oppure --vivo')
 
     vecchio = json.load(open(a.uscita, encoding='utf-8'))
     casa = vecchio['case']['rome-smart-sea']
