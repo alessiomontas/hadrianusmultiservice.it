@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt" data-l="pt">
+<html lang="pt" data-lingua="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -475,7 +475,7 @@ const PUNTI=[
 const LUOGHI=[['Roma',41.8933,12.4829,1],['Fiumicino',41.7712,12.2279,2],['Lido di Ostia',41.7330,12.2700,2],['Ostia Antica',41.7679,12.3083,3],['Acilia',41.7827,12.3653,3],['Infernetto',41.7452,12.3747,3],['Casal Palocco',41.7494,12.3541,3],['Isola Sacra',41.7609,12.2617,3],['Focene',41.8115,12.2138,3],['Fregene',41.8531,12.1934,3],['EUR',41.8338,12.4710,2],['Spinaceto',41.7877,12.4466,3],['Vitinia',41.7911,12.4081,3],['Ponte Galeria',41.8184,12.3496,3],['Maccarese',41.8774,12.2146,3],['Garbatella',41.8626,12.4891,3],['Monteverde',41.8796,12.4571,3],['Città del Vaticano',41.9035,12.4528,3],['Parioli',41.9240,12.4830,3],['Pomezia',41.6675,12.5048,2],['Corviale',41.8499,12.4127,3],['Dragona',41.7860,12.3286,4],['Malafede',41.7755,12.3780,4],['Castel Fusano',41.7324,12.3451,4]];
 
 /* ===================== LINGUA ===================== */
-let L=document.documentElement.dataset.l||'it';const URLS={"it": "/appartamenti", "en": "/en/ostia-apartment-rome-beach", "es": "/es/apartamento-ostia-roma-playa", "fr": "/fr/appartement-ostie-rome-plage", "de": "/de/ferienwohnung-ostia-rom-meer", "pt": "/pt/apartamento-ostia-roma-praia", "ru": "/ru/apartamenty-ostiya-rim-more", "zh": "/zh/ostia-rome-seaside-apartment", "ja": "/ja/ostia-rome-beach-apartment"};
+let L=document.documentElement.dataset.lingua||'it';const URLS={"it": "/appartamenti", "en": "/en/ostia-apartment-rome-beach", "es": "/es/apartamento-ostia-roma-playa", "fr": "/fr/appartement-ostie-rome-plage", "de": "/de/ferienwohnung-ostia-rom-meer", "pt": "/pt/apartamento-ostia-roma-praia", "ru": "/ru/apartamenty-ostiya-rim-more", "zh": "/zh/ostia-rome-seaside-apartment", "ja": "/ja/ostia-rome-beach-apartment"};
 const t=(k,v={})=>{let s=(T[L][k]??T.it[k]??k);if(typeof s!=='string')return s;for(const [a,b] of Object.entries(v))s=s.split('{'+a+'}').join(b);return s};
 const LOC={it:'it-IT',en:'en-GB',es:'es-ES',fr:'fr-FR',de:'de-DE',pt:'pt-PT',ru:'ru-RU',zh:'zh-CN',ja:'ja-JP'};
 let fmt,fmtG,fmtM,eur;
@@ -583,7 +583,7 @@ popO.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)ret
 document.getElementById('oOk').onclick=()=>chiudi();
 document.addEventListener('click',e=>{const bl=e.target.closest('.lingua>button');if(bl){e.stopPropagation();bl.nextElementSibling.classList.toggle('aperta');return}const b=e.target.closest('[data-l]');if(!b)return;if(b.dataset.l!==L){location.href=URLS[b.dataset.l]+location.hash;return}L=b.dataset.l;try{localStorage.setItem('hm-lingua',L)}catch(x){}chiudi();traduci();disegnaElenco();montaMappaGrande();if(st.casa)apriScheda(st.casa,true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('luce').classList.contains('aperta'))chiudiLuce();else if(popD.classList.contains('aperto')||popO.classList.contains('aperto')||document.querySelector('.lingua ul.aperta'))chiudi();else if(st.casa)location.hash=''}});
-document.addEventListener('click',e=>{if(!e.target.closest('.pop,.cerca,.campi,.lingua'))chiudi()});
+document.addEventListener('click',e=>{if(e.target.isConnected&&!e.target.closest('.pop,.cerca,.campi,.lingua'))chiudi()});
 if(0)(()=>0).onclick=()=>{st.a=day('2027-01-06');st.b=day('2027-01-09');st.mese=new Date(2027,0,1);aggiornaBarra();location.hash='';disegnaElenco();scrollTo({top:0,behavior:'smooth'})};
 document.getElementById('bMappa').onclick=()=>{document.getElementById('vista').classList.toggle('con-mappa');aggiornaBarra();montaMappaGrande()};
 
@@ -626,8 +626,8 @@ function apriScheda(c,tieni){
    '<div class="blocco"><h2>'+esc(t('tipo'))+' · '+esc(c.zona)+'</h2><p style="margin:0;color:var(--soft)">'+t('finoA',{n:c.ospiti})+' · '+esc(t('camere'))+' · '+esc(t('bagno'))+'</p></div>'+
    '<div class="blocco punti3"><div>'+svgI('pers')+'<p style="margin:0"><b>'+t('h1t')+'</b><span>'+t('h1d')+'</span></p></div><div>'+svgI('chiave')+'<p style="margin:0"><b>'+t('h2t')+'</b><span>'+t('h2d')+'</span></p></div><div>'+svgI('onda')+'<p style="margin:0"><b>'+t('h3t')+'</b><span>'+t('h3d')+'</span></p></div></div>'+
    '<div class="blocco"><p style="margin:0;font-size:17px">'+esc(t('testo'))+'</p></div>'+
-   '<div class="blocco"><h2>'+t('inCasa')+'</h2><ul class="elenco2">'+t('servizi').map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>'+
    '<div class="blocco"><div class="testa-cal"><div><h2 id="calTit" style="margin:0">'+t('calT')+'</h2><p style="margin:4px 0 0;color:var(--soft);font-size:15px">'+t('calD')+'</p></div><div class="frecce"><button type="button" id="cPrev" aria-label="‹">‹</button><button type="button" id="cNext" aria-label="›">›</button></div></div><div class="mesi" id="calCasa" style="margin-top:10px"></div><div class="leg"><span>'+t('legLib')+'</span><span class="lo">'+t('legOcc')+'</span><span class="ln">'+t('legNo')+'</span></div></div>'+
+   '<div class="blocco"><h2>'+t('inCasa')+'</h2><ul class="elenco2">'+t('servizi').map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>'+
   '</div><div><div class="prenota" id="prenota"></div></div></div>'+
   '<div class="blocco"><h2>'+t('recT')+'</h2><div class="voti">'+c.voti.map(v=>'<div><b>'+v[0]+'</b><span>/ '+v[1]+' · '+v[2]+'<br>'+v[3]+'</span></div>').join('')+'</div><div class="recs">'+c.recensioni.map(([n,m,s,x])=>'<div class="rec"><div class="chi"><span class="ini" aria-hidden="true">'+esc(n[0])+'</span><div><b>'+esc(n)+'</b><small>'+esc(m)+' · Airbnb</small></div></div><div class="st" aria-label="'+s+'/5">'+'★'.repeat(s)+'</div><p lang="it">'+esc(x)+'</p></div>').join('')+'</div><p class="nota">'+t('recNota')+'</p></div>'+
   '<div class="blocco"><h2>'+t('doveT')+'</h2><p style="margin:0 0 16px;color:var(--soft)">'+t('doveD',{c:esc(c.zona)})+'</p><div class="mappa-mini" id="mappaMini"></div><ul class="vicino">'+PUNTI.filter(p=>(!p[7]||['sport','bus','taxi'].includes(p[1]))).filter(p=>distanzaNum(c,p[2],p[3])<4000||p[1]==='aereo'||p[0]==='Roma Termini'||p[0]==='Colosseo').map(p=>'<li><span><b>'+esc(p[0])+'</b><br><span style="color:var(--soft)">'+esc(pd[p[1]])+' · '+distanza(c,p[2],p[3])+'</span></span><a href="https://www.google.com/maps/search/?api=1&query='+p[2]+','+p[3]+'">Google Maps</a></li>').join('')+'</ul><p class="nota">'+t('distNota')+'</p></div>'+
