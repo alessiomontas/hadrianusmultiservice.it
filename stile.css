@@ -430,6 +430,8 @@ h2.sale{transform:translateY(26px);transition-duration:.64s}
 .gruppo.zone h2{text-align:center}
 .gruppo.zone .due{display:grid;grid-template-columns:auto auto;gap:0 clamp(1.2rem,4vw,2.2rem)}
 .gruppo.zone .due > div{display:flex;flex-direction:column;align-items:flex-start;gap:.62rem}
+/* 29/12: sotto le otto zone, la pagina che le raccoglie tutte per Roma. */
+.gruppo.zone .tutta-roma{margin-top:.5rem;font-weight:600;color:var(--oro-testo);border-bottom-color:currentColor}
 .gruppo .legali{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:baseline;gap:0 .45rem;color:var(--morbido)}
 /* La pagina in cui si e' gia': non un collegamento, un segnaposto. */
 .gruppo .qui{color:var(--morbido);font-size:1.04rem;opacity:.7}
@@ -515,7 +517,8 @@ h2.sale{transform:translateY(26px);transition-duration:.64s}
   .sotto{font-size:1.3rem;max-width:none}
   .passi li,.p-gestione .passi li,.p-chisiamo .passi li{grid-template-columns:1fr;gap:.35rem}
   .passi .numero,.p-gestione .passi .numero,.p-pulizie .passi .numero{font-size:1.7rem}
-  .voci{grid-template-columns:max-content;justify-content:start;gap:.72rem}
+  /* 29/12: minmax(0,...) — con max-content da solo le voci lunghe non andavano a capo e uscivano dallo schermo */
+  .voci{grid-template-columns:minmax(0,max-content);justify-content:start;gap:.72rem}
   .voci li{font-size:1.2rem;padding-left:1.35rem}
   .monumento b,.p-compenso .monumento b{font-size:clamp(5rem,2rem + 20vw,8rem)}
   .monumento i{font-size:1.5rem}
